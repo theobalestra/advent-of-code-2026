@@ -1,0 +1,9 @@
+[tools]
+clang-format = "23.1.6"
+
+[task_templates."build:day"]
+run = "clang -std=c23 -Wall -Wextra -g {{ vars.day }}/*.c -o ./{{ vars.day }}/build"
+
+[tasks."build:day-1"]
+extends = "build:day"
+vars = { day = "day-1" }
