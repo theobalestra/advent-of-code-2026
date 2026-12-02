@@ -2,8 +2,13 @@
 clang-format = "23.1.6"
 
 [task_templates."build:day"]
-run = "clang -std=c23 -Wall -Wextra -g {{ vars.day }}/*.c -o ./{{ vars.day }}/build"
+run = "clang -std=c23 -Wall -Wextra -g {{ vars.day }}/*.c -g utils/*.c -o ./{{ vars.day }}/build"
 
 [tasks."build:day-1"]
 extends = "build:day"
 vars = { day = "day-1" }
+
+
+[tasks."build:day-2"]
+extends = "build:day"
+vars = { day = "day-2" }

@@ -2,48 +2,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#include "../utils/file-reader.h"
+
 #define FILE_NAME "./day-1/input.txt"
-
-typedef struct {
-	char buffer[1024];
-	size_t buf_size;
-	size_t pos;
-	FILE* fd;
-} FileReader;
-
-bool init_file_reader(FileReader* fr, const char* file_path) {
-	FILE* fd = fopen(file_path, "r");
-
-	if (fd == NULL) {
-		fprintf(stderr, "Failed to open file: %s\n", file_path);
-		return false;
-	}
-
-	fr->pos = 0;
-	fr->fd	= fd;
-
-	fr->buf_size = fread(&fr->buffer, 1, 1024, fd);
-
-	return true;
-}
-
-char read_next(FileReader* fr) {
-	if (fr->pos == 1024) {
-		fr->buf_size = fread(&fr->buffer, 1, 1024, fr->fd);
-		fr->pos		 = 0;
-	}
-
-	if (fr->pos == fr->buf_size) {
-		return '\0';
-	}
-
-	size_t old_pos = fr->pos;
-	fr->pos++;
-
-	return fr->buffer[old_pos];
-}
-
-void destroy_file_reader(FileReader* fr) { fclose(fr->fd); }
 
 int main(int argc, char const* argv[]) {
 	FileReader fr;
