@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "../utils/file-reader.h"
+#include "utils/file-reader.h"
 
 #define FILE_NAME "./day-1/input.txt"
 

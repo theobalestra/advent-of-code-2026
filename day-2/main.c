@@ -1,4 +1,4 @@
-#include "../utils/file-reader.h"
+#include "utils/file-reader.h"
 #include <stdint.h>
 
 #define FILE_NAME "./day-2/input.txt"

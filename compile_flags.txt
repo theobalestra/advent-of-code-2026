@@ -1,0 +1,6 @@
+-xc
+-std=c23
+-fsanitize=undefined
+-Wall
+-Wextra
+-I.
