@@ -20,3 +20,7 @@ vars = { day = "day-3" }
 [tasks."build:day-4"]
 extends = "build:day"
 vars = { day = "day-4" }
+
+[tasks."build:day-5"]
+extends = "build:day"
+vars = { day = "day-5" }
